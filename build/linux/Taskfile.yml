@@ -31,7 +31,7 @@ tasks:
       - task: build
     cmds:
       - for: [deb, rpm]
-        cmd: GOARCH={{ARCH}} wails3 tool package -name gantry -format {{.ITEM}} -config ./build/linux/nfpm.yaml -out {{.ROOT_DIR}}/bin
+        cmd: VERSION={{.VERSION}} GOARCH={{ARCH}} wails3 tool package -name gantry -format {{.ITEM}} -config ./build/linux/nfpm.yaml -out {{.ROOT_DIR}}/bin
 
   package:docker:
     summary: Creates the Linux packages in a container, for hosts that do not run Linux

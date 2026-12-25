@@ -1,7 +1,7 @@
 name: gantry
 arch: ${GOARCH}
 platform: linux
-version: "0.1.0"
+version: ${VERSION}
 release: "1"
 section: admin
 priority: optional

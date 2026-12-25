@@ -70,6 +70,8 @@ tasks:
       - cp build/darwin/icons.icns "{{.BUNDLE}}/Contents/Resources"
       - cp "{{.DARWIN_BINARY}}" "{{.BUNDLE}}/Contents/MacOS"
       - cp "build/darwin/{{.PLIST}}" "{{.BUNDLE}}/Contents/Info.plist"
+      - plutil -replace CFBundleShortVersionString -string "{{.VERSION}}" "{{.BUNDLE}}/Contents/Info.plist"
+      - plutil -replace CFBundleVersion -string "{{.VERSION}}" "{{.BUNDLE}}/Contents/Info.plist"
       - xattr -cr "{{.BUNDLE}}"
       - codesign --force --deep --sign - "{{.BUNDLE}}"
       - codesign --verify --deep --strict "{{.BUNDLE}}"

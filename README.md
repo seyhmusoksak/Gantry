@@ -16,6 +16,7 @@ It ships as a single application. `talosctl`, `kubectl` and other command line t
 - [Getting started](#getting-started)
 - [How upgrades work](#how-upgrades-work)
 - [Data and security](#data-and-security)
+- [Building from source](#building-from-source)
 - [Development](#development)
 
 ## Features
@@ -77,54 +78,26 @@ It ships as a single application. `talosctl`, `kubectl` and other command line t
 | Linux | A distribution with GTK 4 and WebKitGTK 6.0, such as Debian 13, Ubuntu 24.04 or Fedora 45, and later |
 | Talos | Upgrades from within Gantry require Talos v1.14 or later |
 
-Packages are built from source. The build needs [Go](https://go.dev/dl/) 1.27 or later, [Node.js](https://nodejs.org) 22 or later and the Wails command line tool:
+### Download
+
+Every [release](https://github.com/seyhmusoksak/Gantry/releases/latest) contains packages for macOS and Linux, together with their SHA-256 checksums.
+
+| System | Package |
+| --- | --- |
+| macOS, Apple silicon and Intel | [gantry-macos-universal.zip](https://github.com/seyhmusoksak/Gantry/releases/latest/download/gantry-macos-universal.zip) |
+| Debian and Ubuntu, x86-64 | [gantry-linux-amd64.deb](https://github.com/seyhmusoksak/Gantry/releases/latest/download/gantry-linux-amd64.deb) |
+| Debian and Ubuntu, ARM64 | [gantry-linux-arm64.deb](https://github.com/seyhmusoksak/Gantry/releases/latest/download/gantry-linux-arm64.deb) |
+| Fedora, x86-64 | [gantry-linux-amd64.rpm](https://github.com/seyhmusoksak/Gantry/releases/latest/download/gantry-linux-amd64.rpm) |
+| Fedora, ARM64 | [gantry-linux-arm64.rpm](https://github.com/seyhmusoksak/Gantry/releases/latest/download/gantry-linux-arm64.rpm) |
+
+**macOS.** Extract the archive and move `Gantry.app` to the Applications folder. The application is signed ad hoc and is not notarized by Apple, so macOS blocks it the first time. Open it once, then select Open Anyway under System Settings, Privacy & Security.
+
+**Linux.** Install the package from the directory you downloaded it to:
 
 ```sh
-go install github.com/wailsapp/wails/v3/cmd/wails3@v3.2.0
-export PATH="$PATH:$(go env GOPATH)/bin"
+sudo apt install ./gantry-linux-amd64.deb   # Debian, Ubuntu
+sudo dnf install ./gantry-linux-amd64.rpm   # Fedora
 ```
-
-Clone this repository and run the commands below in its root directory.
-
-### macOS
-
-Install the Xcode command line tools with `xcode-select --install`, then build and install the application:
-
-```sh
-wails3 task package
-cp -R bin/Gantry.app /Applications/
-```
-
-Use `wails3 task darwin:package:universal` for one application that runs on both Apple silicon and Intel.
-
-The application is signed ad hoc and is not notarized. macOS runs it on the computer that built it. If you copy it to another Mac, allow it once under System Settings, Privacy & Security.
-
-### Linux
-
-Install the build dependencies. On Debian and Ubuntu:
-
-```sh
-sudo apt install build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev
-```
-
-Build the `.deb` and `.rpm` packages and install the one for your distribution:
-
-```sh
-wails3 task package
-
-sudo apt install ./bin/gantry.deb   # Debian, Ubuntu
-sudo dnf install ./bin/gantry.rpm   # Fedora
-```
-
-### Linux packages from any system
-
-With Docker, the Linux packages can be built on macOS or on a Linux system without the build dependencies. The tests run as part of the build.
-
-```sh
-wails3 task package:linux
-```
-
-The packages match the architecture of the Docker host. Set `DOCKER_DEFAULT_PLATFORM=linux/amd64` or `linux/arm64` to select another one.
 
 ### Optional tools
 
@@ -165,6 +138,35 @@ Gantry has no server component and sends no telemetry. Apart from your clusters,
 
 Set `GANTRY_DATA_DIR` to keep all data, including exported kubeconfig files, in another directory. This is useful for testing.
 
+## Building from source
+
+The build needs [Go](https://go.dev/dl/) 1.27 or later, [Node.js](https://nodejs.org) 22 or later and the Wails command line tool:
+
+```sh
+go install github.com/wailsapp/wails/v3/cmd/wails3@v3.2.0
+export PATH="$PATH:$(go env GOPATH)/bin"
+```
+
+**macOS.** Install the Xcode command line tools with `xcode-select --install`, then build the application:
+
+```sh
+wails3 task package                    # bin/Gantry.app for this Mac
+wails3 task darwin:package:universal   # bin/Gantry.app for Apple silicon and Intel
+```
+
+**Linux.** Install the build dependencies, then build `bin/gantry.deb` and `bin/gantry.rpm`:
+
+```sh
+sudo apt install build-essential pkg-config libgtk-4-dev libwebkitgtk-6.0-dev
+wails3 task package
+```
+
+**Linux packages from any system.** With Docker, no build dependencies are needed. The packages match the architecture of the Docker host; set `DOCKER_DEFAULT_PLATFORM=linux/amd64` or `linux/arm64` to select another one.
+
+```sh
+wails3 task package:linux
+```
+
 ## Development
 
 ```sh
@@ -194,5 +196,7 @@ The tests above need no cluster. Read-only tests against a real cluster run when
 TALOS_TEST_CONFIG=/path/to/talosconfig KUBE_TEST_CONFIG=/path/to/kubeconfig \
   go test -run TestLive -v ./internal/...
 ```
+
+Every push to `main` and every pull request is tested and packaged on macOS and Linux. A version tag such as `v0.2.0` publishes a release with these packages.
 
 When you update the Talos dependency, copy the `replace` directives in `go.mod` from the `go.mod` file of that Talos release.

@@ -3,6 +3,8 @@ version: '3'
 vars:
   APP_NAME: "Gantry"
   BIN_DIR: "bin"
+  # The release workflow sets the version from the tag.
+  VERSION: '{{.VERSION | default "0.1.0"}}'
   VITE_PORT: '{{.WAILS_VITE_PORT | default 9245}}'
 
 includes:
