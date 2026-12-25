@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Gantry
+Comment=Talos Linux cluster management
+Exec=/usr/bin/gantry
+Icon=gantry
+Terminal=false
+Categories=Development;System;
+StartupWMClass=app.gantry.Gantry

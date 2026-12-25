@@ -1,0 +1,9 @@
+.git
+.task
+bin
+frontend/bindings
+frontend/dist
+frontend/node_modules
+docs
+*.md
+build/linux/icons

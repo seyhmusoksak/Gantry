@@ -1,0 +1,36 @@
+name: gantry
+arch: ${GOARCH}
+platform: linux
+version: "0.1.0"
+release: "1"
+section: admin
+priority: optional
+maintainer: Gantry contributors
+vendor: Gantry
+description: Talos Linux cluster management
+
+contents:
+  - src: ./bin/gantry
+    dst: /usr/bin/gantry
+  - src: ./build/linux/app.gantry.Gantry.desktop
+    dst: /usr/share/applications/app.gantry.Gantry.desktop
+  - src: ./build/linux/icons/48x48.png
+    dst: /usr/share/icons/hicolor/48x48/apps/gantry.png
+  - src: ./build/linux/icons/128x128.png
+    dst: /usr/share/icons/hicolor/128x128/apps/gantry.png
+  - src: ./build/linux/icons/256x256.png
+    dst: /usr/share/icons/hicolor/256x256/apps/gantry.png
+  - src: ./build/linux/icons/512x512.png
+    dst: /usr/share/icons/hicolor/512x512/apps/gantry.png
+
+# GTK 4 and WebKitGTK 6.0: Debian 13, Ubuntu 24.04 and later.
+depends:
+  - libgtk-4-1
+  - libwebkitgtk-6.0-4
+recommends:
+  - tcpdump
+overrides:
+  rpm:
+    depends:
+      - gtk4
+      - webkitgtk6.0

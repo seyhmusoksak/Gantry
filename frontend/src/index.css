@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/sometype-mono";
+@import "@xterm/xterm/css/xterm.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Sometype Mono Variable", ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-frame: var(--frame);
+  --color-well: var(--well);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-brand: var(--brand);
+  /* Not transparent: overlapping branch lines must not get darker. */
+  --color-branch: color-mix(in oklch, var(--foreground) 22%, var(--frame));
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-info: var(--info);
+}
+
+/* Talos is the bronze giant of mythology: surfaces have the teal of weathered bronze, and the flame of the
+   logo is used only for actions and for things that need attention, such as a new version. Surfaces are
+   separated by tone rather than by borders: frame (window) < well (recess) < background < card < popover. */
+:root {
+  --radius: 0.4375rem;
+  --frame: oklch(0.9 0.014 205);
+  --well: oklch(0.93 0.011 205);
+  --background: oklch(0.958 0.008 205);
+  --foreground: oklch(0.26 0.026 215);
+  --card: oklch(0.988 0.004 205);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.995 0.002 205);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.56 0.16 43);
+  --primary-foreground: oklch(0.99 0.01 80);
+  --secondary: oklch(0.905 0.014 205);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.92 0.012 205);
+  --muted-foreground: oklch(0.47 0.026 212);
+  --accent: oklch(0.915 0.015 200);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.54 0.19 25);
+  --border: oklch(0.3 0.03 215 / 13%);
+  --input: oklch(0.3 0.03 215 / 20%);
+  --ring: oklch(0.56 0.16 43);
+  --chart-1: oklch(0.55 0.09 200);
+  --chart-2: oklch(0.62 0.15 50);
+  --brand: oklch(0.56 0.16 43);
+  --ok: oklch(0.54 0.115 163);
+  --warn: oklch(0.6 0.125 78);
+  --bad: oklch(0.54 0.19 25);
+  --info: oklch(0.53 0.09 235);
+}
+
+.dark {
+  --frame: oklch(0.185 0.017 216);
+  --well: oklch(0.2 0.018 215);
+  --background: oklch(0.228 0.019 214);
+  --foreground: oklch(0.94 0.012 95);
+  --card: oklch(0.262 0.021 213);
+  --popover: oklch(0.3 0.023 212);
+  --primary: oklch(0.775 0.15 60);
+  --primary-foreground: oklch(0.2 0.035 60);
+  --secondary: oklch(0.325 0.024 212);
+  --muted: oklch(0.3 0.022 212);
+  --muted-foreground: oklch(0.715 0.022 205);
+  --accent: oklch(0.325 0.025 212);
+  --destructive: oklch(0.68 0.17 24);
+  --border: oklch(0.93 0.03 195 / 10%);
+  --input: oklch(0.93 0.03 195 / 16%);
+  --ring: oklch(0.775 0.15 60);
+  --chart-1: oklch(0.79 0.09 195);
+  --chart-2: oklch(0.775 0.15 60);
+  --brand: oklch(0.775 0.15 60);
+  --ok: oklch(0.8 0.135 160);
+  --warn: oklch(0.87 0.145 94);
+  --bad: oklch(0.7 0.17 24);
+  --info: oklch(0.78 0.085 230);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-frame text-foreground font-sans text-sm antialiased;
+    overflow: hidden;
+    user-select: none;
+    cursor: default;
+  }
+  input, pre, code, .selectable { user-select: text; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklch, var(--muted-foreground) 35%, transparent);
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    border-radius: 999px;
+  }
+}
+
+/* Headings use a wide cut, as if engraved on a machine nameplate. */
+@utility plate { font-stretch: 116%; font-weight: 620; letter-spacing: -0.005em; }
+
+/* The window is dragged by its top bar, except for the buttons in it. */
+.drag { --wails-draggable: drag; }
+.drag button, .drag a, .drag input { --wails-draggable: no-drag; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+.xterm { height: 100%; padding: 8px 4px 4px 14px; }
+.xterm .xterm-viewport { background: transparent !important; }
+
+@keyframes changed { from { background: color-mix(in oklch, var(--brand) 22%, transparent); } }
+.changed { animation: changed 1.6s ease-out; }
+
+[data-secrets="hidden"] .cm-secret { filter: blur(5px); user-select: none; }
